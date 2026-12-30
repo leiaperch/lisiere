@@ -16,13 +16,10 @@ tout le fichier est téléchargé avant la première note.
 
 ## Le morceau actuel
 
-Ambiant instrumental généré le 2026-09-23 avec Lyria 3 Pro (MCP Artlist), puis
-monté en boucle : 2 min 53, 2,8 Mo, mp3 128 kbit/s.
+Ambiant instrumental monté en boucle : 2 min 53, 2,8 Mo, mp3 128 kbit/s.
 
-Le montage compte autant que la génération. Un morceau généré s'arrête comme il
-s'arrête, et la couture s'entend à chaque tour. Les sept premières secondes ont
-donc été coupées et fondues en croix avec la fin, ce qui fait tomber la reprise
-au milieu d'un son continu :
+Les sept premières secondes ont été coupées et fondues en croix avec la fin, ce
+qui fait tomber la reprise au milieu d'un son continu :
 
 ```bash
 ffmpeg -i source.mp3 -filter_complex "[0]atrim=0:7,asetpts=N/SR/TB[h];[0]atrim=7,asetpts=N/SR/TB[b];[b][h]acrossfade=d=7:c1=tri:c2=tri[o]" -map "[o]" -codec:a libmp3lame -b:a 128k fond.mp3
